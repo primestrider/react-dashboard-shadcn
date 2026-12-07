@@ -27,7 +27,9 @@ export default {
   },
 
   not_found: {
-    message: "Page Not Found",
+    title: "Page not found",
+    message_prefix: "Nothing lives at",
+    message_suffix: "Check the address, or start again from the home page.",
   },
 
   error_boundary: {

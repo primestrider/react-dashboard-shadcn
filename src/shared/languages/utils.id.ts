@@ -27,7 +27,9 @@ export default {
   },
 
   not_found: {
-    message: "Halaman Tidak Ditemukan",
+    title: "Halaman tidak ditemukan",
+    message_prefix: "Tidak ada halaman di",
+    message_suffix: "Periksa alamatnya, atau mulai lagi dari beranda.",
   },
 
   error_boundary: {
