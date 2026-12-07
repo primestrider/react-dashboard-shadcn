@@ -28,6 +28,7 @@ npm run dev            # http://localhost:7600 (add `-- --host` to open it from 
 | `npm test`                      | Vitest in watch mode                     |
 | `npm run test:run`              | Run tests once (for CI)                  |
 | `npm run test:coverage`         | Run tests once with coverage report      |
+| `npm run ui:add -- <name>`      | Add a shadcn/ui component                |
 | `npm run type-check`            | TypeScript check only                    |
 | `npm run lint`                  | ESLint (with `--fix`)                    |
 | `npm run lint:check`            | ESLint without fixing (for CI)           |
@@ -67,6 +68,8 @@ src/
 
 ├── shared/                       # Shared code reused across features
 │   ├── components/               # Global reusable components
+│   │   └── ui/                   # shadcn/ui components (generated, see below)
+│   ├── lib/                      # `cn()` class-name helper used by shadcn/ui
 │   ├── helpers/                  # Pure helper functions (e.g. date)
 │   ├── hooks/                    # Shared React hooks
 │   ├── languages/                # Shared i18n messages (e.g. validation)
@@ -77,15 +80,16 @@ src/
 
 ---
 
-## 📚 Learn React course (`/learn`)
+## 🧩 shadcn/ui and the dashboard example (`/dashboard`)
 
-`src/features/learn` is an in-app course that teaches React from zero, open at `http://localhost:7600/learn` (also linked from the landing page). It has seven chapters: fundamentals, hooks and patterns, state management (Zustand, Redux Toolkit, TanStack Query), React Router, ecosystem and patterns (TypeScript, portals, higher-order components, animation, axios, TanStack Query and react-hook-form in depth), testing and debugging (Vitest, React Testing Library, Playwright, React DevTools), and rendering models (plain React vs SSR vs React Server Components vs React Router framework mode vs Next.js). Every lesson pairs a plain explanation with real-world examples, a "Coming from Vue" note, and live demos.
+UI components come from [shadcn/ui](https://ui.shadcn.com). They are copied into the repo, not installed as a package, so you own and can edit them.
 
-- Lesson content is data in `content/<chapter>.ts` (English only); the UI chrome is translated in `languages/`.
-- Live demos live in `components/demos/<chapter>/` and are registered by key in that folder's `index.ts`; a typo in a demo key is a type error.
-- Progress ("mark as done") is saved in localStorage by a persisted Zustand store (`stores/progress.store.ts`).
+- `components.json` points the CLI at this project's folders: components go to `src/shared/components/ui`, the `cn()` helper lives in `src/shared/lib/utils.ts`, hooks go to `src/shared/hooks`.
+- Add a component with `npm run ui:add -- <name>` (for example `npm run ui:add -- dialog`). It runs `shadcn add`, then repairs the `cn` import: the registry for the `new-york` style currently ships `import { cn } from "cn"` and installs an unrelated npm package named `cn`. Do not run `shadcn init`: the project is already set up, and init would overwrite `components.json`.
+- Theme tokens (colors, radius, chart colors, light and `.dark`) live in `src/assets/main.css`. Use the token classes (`bg-background`, `text-muted-foreground`, `bg-chart-1`, ...) instead of raw colors.
+- ESLint relaxes a few rules only for `src/shared/components/ui/**`, because those files are generated.
 
-The feature is self-contained: delete `src/features/learn`, its two lines in `src/router/index.tsx` and `src/plugins/language/locales/*.ts`, and the landing page link to remove it.
+`src/features/dashboard` is a sample admin dashboard built from these components: a collapsible sidebar, KPI cards, a revenue chart (Recharts via the shadcn `chart` component) with a time-range picker, a top-products list and a recent-orders table. Its data is demo data served by `services/api.ts` with a short fake delay; replace those fetchers with real `axiosInstance` calls to connect a backend. Open it at `http://localhost:7600/dashboard`.
 
 ---
 
@@ -140,7 +144,7 @@ X-Content-Type-Options: nosniff
 Referrer-Policy: strict-origin-when-cross-origin
 ```
 
-- `connect-src`: list the origin of `VITE_API_BASE_URL` and every third-party API the app calls (the example feature also needs `https://jsonplaceholder.typicode.com`).
+- `connect-src`: list the origin of `VITE_API_BASE_URL` and every third-party API the app calls.
 - The CSP applies to production builds only; the Vite dev server injects inline scripts for HMR, so do not send this header in development.
 - Roll out with `Content-Security-Policy-Report-Only` first, check the browser console for violations, then switch to the enforcing header.
 - With cookie auth, the CSP is the main defence that keeps injected scripts from acting with the user's session.
@@ -158,6 +162,8 @@ Referrer-Policy: strict-origin-when-cross-origin
 - **react-hook-form / @hookform/resolvers** – Form state & validation.
 - **zod** – Schema validation & parsing.
 - **tailwindcss / @tailwindcss/vite** – Utility-first CSS framework.
+- **radix-ui / class-variance-authority / clsx / tailwind-merge / tw-animate-css / lucide-react** – Building blocks of the shadcn/ui components (accessible primitives, variants, class merging, animations, icons).
+- **recharts** – Charts, wrapped by the shadcn/ui `chart` component.
 - **date-fns** – Date utilities.
 
 ### Dev Dependencies (tooling and testing)

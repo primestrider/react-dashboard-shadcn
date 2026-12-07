@@ -11,12 +11,19 @@ export default {
   },
 
   landing: {
-    description_prefix: "A clean and scalable starting point built with",
-    and: "and",
-    generate_hint: "💡 You can generate a new feature instantly with:",
-    cta: "Check Example Page",
-    learn_cta: "Learn React",
-    footer: "crafted with React 19 + Tailwind 4",
+    title: "React Boilerplate",
+    description:
+      "A feature-based starting point for React 19 apps, with TypeScript, Tailwind CSS v4, shadcn/ui, TanStack Query and i18n already wired together.",
+    primary_cta: "Open dashboard",
+    get_started: "Get started",
+    steps: {
+      install: "Install dependencies",
+      dev: "Start the dev server",
+      feature: "Scaffold a new feature",
+    },
+    copy: "Copy {{command}}",
+    copied: "Copied",
+    stack: "React 19 · TypeScript · Tailwind CSS v4 · shadcn/ui",
   },
 
   not_found: {

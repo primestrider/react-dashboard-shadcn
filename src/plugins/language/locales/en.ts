@@ -1,11 +1,9 @@
-import example from "@/features/example/languages/example.en"
-import learn from "@/features/learn/languages/learn.en"
+import dashboard from "@/features/dashboard/languages/dashboard.en"
 import utils from "@/shared/languages/utils.en"
 
 export default {
   features: {
-    example,
-    learn,
+    dashboard,
   },
   utils,
 }

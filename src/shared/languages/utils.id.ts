@@ -11,12 +11,19 @@ export default {
   },
 
   landing: {
-    description_prefix: "Titik awal yang rapi dan mudah dikembangkan, dibangun dengan",
-    and: "dan",
-    generate_hint: "💡 Buat fitur baru secara instan dengan:",
-    cta: "Lihat Halaman Contoh",
-    learn_cta: "Belajar React",
-    footer: "dibuat dengan React 19 + Tailwind 4",
+    title: "React Boilerplate",
+    description:
+      "Titik awal berbasis fitur untuk aplikasi React 19, dengan TypeScript, Tailwind CSS v4, shadcn/ui, TanStack Query, dan i18n yang sudah tersambung.",
+    primary_cta: "Buka dasbor",
+    get_started: "Mulai",
+    steps: {
+      install: "Pasang dependensi",
+      dev: "Jalankan dev server",
+      feature: "Buat kerangka fitur baru",
+    },
+    copy: "Salin {{command}}",
+    copied: "Tersalin",
+    stack: "React 19 · TypeScript · Tailwind CSS v4 · shadcn/ui",
   },
 
   not_found: {
