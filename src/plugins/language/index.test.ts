@@ -13,13 +13,13 @@ describe("language plugin", () => {
   })
 
   it.each([
-    ["en", 1, "loaded 1 post"],
-    ["en", 3, "loaded 3 posts"],
-    ["id", 1, "1 post dimuat"],
-    ["id", 3, "3 post dimuat"],
+    ["en", 1, "1 unit"],
+    ["en", 3, "3 units"],
+    ["id", 1, "1 unit"],
+    ["id", 3, "3 unit"],
   ])("pluralizes with count (%s, %i)", async (lng, count, expected) => {
     await i18n.changeLanguage(lng)
-    expect(i18n.t("features.example.tanstack.loaded_posts", { count })).toBe(expected)
+    expect(i18n.t("features.dashboard.top_products.units", { count })).toBe(expected)
   })
 
   it("has the same keys in every language", () => {

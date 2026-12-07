@@ -1,18 +1,36 @@
+import { ArrowLeft } from "lucide-react"
 import { useTranslation } from "react-i18next"
-import { Link } from "react-router"
+import { Link, useLocation } from "react-router"
 
+import StatusPage from "../components/StatusPage"
+import { Button } from "../components/ui/button"
 import { UtilsPagePath } from "../models"
 
+/** 404 page for any path no route matches; names the path that was asked for. */
 export default function PageNotFound() {
   const { t } = useTranslation()
+  const { pathname } = useLocation()
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-gray-900 text-gray-100">
-      <h1 className="text-4xl font-bold">404</h1>
-      <p className="text-gray-400">{t("utils.not_found.message")}</p>
-      <Link to={UtilsPagePath.LANDING_PAGE} className="text-sky-400 hover:underline">
-        {t("utils.common.back_home")}
-      </Link>
-    </div>
+    <StatusPage
+      title={t("utils.not_found.title")}
+      message={
+        <p>
+          {t("utils.not_found.message_prefix")}{" "}
+          <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-base break-all text-foreground">
+            {pathname}
+          </code>
+          . {t("utils.not_found.message_suffix")}
+        </p>
+      }
+      actions={
+        <Button asChild size="lg">
+          <Link to={UtilsPagePath.LANDING_PAGE}>
+            <ArrowLeft />
+            {t("utils.common.back_home")}
+          </Link>
+        </Button>
+      }
+    />
   )
 }
