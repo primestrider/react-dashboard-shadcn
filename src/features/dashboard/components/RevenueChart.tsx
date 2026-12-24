@@ -124,7 +124,9 @@ export default function RevenueChart() {
                 content={
                   <ChartTooltipContent
                     indicator="dot"
-                    labelFormatter={(value) => formatDate(String(value), "EEEE, d MMM yyyy")}
+                    labelFormatter={(value) =>
+                      typeof value === "string" ? formatDate(value, "EEEE, d MMM yyyy") : value
+                    }
                     formatter={(value, _name, item) => (
                       <div className="flex w-full items-center justify-between gap-4">
                         <span className="flex items-center gap-1.5 text-muted-foreground">
